@@ -37,7 +37,6 @@ SUPPORTED_FORMATS = {
     "PSD", "QOI", "SGI", "SUN", "TGA", "TIFF", "WEBP", "XBM", "XPM",
 } | HEIF_FORMATS
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-MAX_PIXELS = 4_000_000
 
 
 st.set_page_config(page_title="PRE-VISION", page_icon="🖼️", layout="wide")
@@ -64,8 +63,6 @@ def analyze_upload(filename: str, image_bytes: bytes, quality: int, bundle: dict
                 supported = ", ".join(sorted(SUPPORTED_FORMATS))
                 raise ValueError(f"This raster format is not supported. Supported formats: {supported}.")
             width, height = source.size
-            if width * height > MAX_PIXELS:
-                raise ValueError("Image dimensions exceed the 4-megapixel limit.")
             source.seek(0)
             frame = ImageOps.exif_transpose(source)
             if "A" in frame.getbands() or "transparency" in frame.info:
